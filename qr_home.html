@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz QR Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='qr_home.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- LEFT SIDE : DESCRIPTION -->
+    <div class="left">
+        <div>
+            <h1>🎯 Ultimate Quiz Challenge</h1>
+
+            <h3>👥 Who can attend?</h3>
+            <ul>
+                <li>📚 Students who love learning and challenges.</li>
+                <li>👩‍🎓 School students can attend this quiz to test and improve their general knowledge</li>
+                <li>👩‍🎓 College students can participate to Challenge theirspeed,accuracy and competitive skills</li>
+                <li>🚀 Anyone who enjoys quizzes and learning new things can join and have fun</li>
+            </ul>
+
+            <h3>✨ What’s inside?</h3>
+            <ul>
+                <li>❓ The quiz includes multiple interesting categories(Under 10,10-15,16-24,25+) with multiple choices </li>
+                <li>⚡ Each question is time based,encouraging quick thinking and faster responses</li>
+                <li>🏆 Live score updates allow participants to track their performance in real time</li>
+            </ul>
+        </div>
+
+        <div class="buttons">
+            <a href="/join" class="btn join">🚀 Join Quiz</a>
+            <a href="/admin" class="btn admin">🔐 Admin Login</a>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE : QR SECTION -->
+    <div class="right">
+        <h1 class="title">🎉 Scan & Play 🎉</h1>
+        <p class="subtitle">
+            Ready to test your knowledge?<br>
+            Scan the QR code below and jump straight into the quiz!
+        </p>
+
+        <div class="qr-wrapper">
+            <div class="pulse"></div>
+            <img class="qr-code" src="data:image/png;base64,{{ qr_code }}" alt="QR Code">
+        </div>
+
+        <p class="footer">Let’s play, learn, and win together! 🚀</p>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_dashboard.css') }}">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+
+<header class="top-bar">
+    <h2>📊 Admin Dashboard</h2>
+    <div class="player-count">
+        Players Joined: <span id="playerCount">0</span>
+    </div>
+</header>
+
+<main class="dashboard-container">
+    <section class="table-section">
+        <h3>👥 Live Players</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Score</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="playersTable"></tbody>
+        </table>
+    </section>
+</main>
+
+<div style="text-align: center;margin-top: 30px;">
+    <a href="/admin/home" class="back-btn">--BACK--</a>
+</div>
+
+
+<footer>
+    <p>Quiz Admin Panel • Live Monitoring</p>
+</footer>
+
+<script>
+const socket = io();
+
+socket.on("update_admin", data => {
+
+    document.getElementById("playerCount").innerText = data.total_players;
+
+    const tbody = document.getElementById("playersTable");
+    tbody.innerHTML = "";
+
+    let i = 1;
+
+    for (const category in data.categories) {
+        data.categories[category].forEach(player => {
+
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${i++}</td>
+                <td>${player.name}</td>
+                <td>${category}(${player.age_group})</td>
+                <td>${player.score}</td>
+                <td><span class="status ${player.status.toLowerCase()}">${player.status}</span></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,204 @@
+/* General Body */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    color: #fff;
+}
+
+/* Gradient Animation */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* MAIN CONTAINER – HORIZONTAL SPLIT */
+.container {
+    width: 95%;
+    max-width: 1100px;
+    height: 85vh;
+    display: flex;
+    background: rgba(0,0,0,0.35);
+    border-radius: 25px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+    animation: fadeIn 1s ease forwards;
+}
+
+/* LEFT SIDE – DESCRIPTION (SCROLL ENABLED) */
+.left {
+    flex: 1;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+}
+
+/* Scrollbar Styling */
+.left::-webkit-scrollbar {
+    width: 6px;
+}
+
+.left::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+}
+
+.left::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ff9a9e, #fad0c4);
+    border-radius: 10px;
+}
+
+/* Left Titles */
+.left h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    animation: fadeInDown 1s ease forwards;
+}
+
+.left h3 {
+    margin-top: 15px;
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+}
+
+/* Description List */
+.left ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.left ul li {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+/* BUTTONS */
+.buttons {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 12px;
+    transition: all 0.3s ease;
+}
+
+.btn.join {
+    background: linear-gradient(135deg, #00f260, #0575e6);
+    color: #000;
+}
+
+.btn.admin {
+    background: linear-gradient(135deg, #434343, #000000);
+    color: #fff;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+}
+
+/* RIGHT SIDE – QR SECTION */
+.right {
+    flex: 1;
+    padding: 35px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.title {
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+    animation: fadeInDown 1s ease forwards;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    animation: fadeInUp 1.2s ease forwards;
+}
+
+/* QR Wrapper */
+.qr-wrapper {
+    position: relative;
+    display: inline-block;
+    margin: 0 auto;
+}
+
+/* QR Image */
+.qr-code {
+    width: 220px;
+    height: 220px;
+    border-radius: 15px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+    z-index: 2;
+}
+
+.qr-code:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Pulse Animation */
+.pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 240px;
+    height: 240px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulseAnim 2s infinite;
+    z-index: 1;
+}
+
+@keyframes pulseAnim {
+    0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.6; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.3; }
+    100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.6; }
+}
+
+/* Footer */
+.footer {
+    margin-top: 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    animation: fadeIn 2s ease forwards;
+}
+
+/* Text Animations */
+@keyframes fadeInDown {
+    0% { opacity: 0; transform: translateY(-40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
